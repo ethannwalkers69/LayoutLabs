@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LayoutLabs Admin</title>
+<link rel="icon" href="https://i.imgur.com/i3UDCS7.jpeg">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{display:['"Lilita One"','sans-serif'],sans:['Nunito','system-ui','sans-serif']}}}}</script>
+<style>
+:root{--ink:#0a1f2c;--panel:#11303f;--panel2:#174155;--line:#24566e;--gold:#ffc93c;--mut:#8fb0c0}
+body{background:var(--ink);color:#eaf4f8}
+.mut{color:var(--mut)}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:16px;box-shadow:0 4px 0 #071720}
+.btn{--a:#6fc3ee;--b:#2d83c4;--d:#154d7a;font-family:'Lilita One',sans-serif;border-radius:10px;padding:.4rem .9rem;border:2px solid #06141c;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);background:linear-gradient(var(--a),var(--b));box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 3px 0 var(--d);margin-bottom:3px;line-height:1.2;transition:transform .08s,box-shadow .08s}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 1px 0 var(--d)}
+.btn:disabled{opacity:.4}
+.btn-green{--a:#a6e048;--b:#62b11f;--d:#2f6a0c}
+.btn-gold{--a:#ffe07a;--b:#f2a921;--d:#9a5d06;color:#3b2402;text-shadow:none}
+.btn-red{--a:#ff8a7a;--b:#d9382a;--d:#7d1409}
+.btn-sm{padding:.2rem .65rem;font-size:14px}
+body input,body textarea,body select{display:block;width:100%;min-height:46px;background:#06141c;border:2px solid var(--line);border-radius:12px;padding:10px 12px;color:#fff;outline:none;font:700 16px/1.3 Nunito,system-ui,sans-serif;box-shadow:inset 0 3px 0 rgba(0,0,0,.35)}
+body input:focus,body textarea:focus,body select:focus{border-color:var(--gold)}
+body select{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23ffc93c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+select option{background:#0d2634}
+.chip{padding:5px 12px;border-radius:999px;border:2px solid var(--line);font-size:13px;font-weight:800;color:#b9d3df;background:var(--panel);cursor:pointer}
+.chip.on{background:var(--gold);border-color:#06141c;color:#3b2402}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;background:#071720;border-radius:14px;border:2px solid var(--line)}
+.tabs button{padding:9px 2px;border-radius:10px;font-weight:800;font-size:14px;color:var(--mut);position:relative}
+.tabs button.on{background:linear-gradient(#ffe07a,#f2a921);color:#3b2402;box-shadow:0 2px 0 #9a5d06}
+.dot{position:absolute;top:2px;right:6px;background:#ff5a47;color:#fff;border-radius:99px;font-size:10px;min-width:16px;height:16px;line-height:16px}
+.stars{background:linear-gradient(90deg,var(--gold) var(--p),#2d5568 var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body class="font-sans min-h-screen">
+
+<header class="border-b-[3px] border-[#c27d0a] bg-[#0a1f2c]">
+  <div class="max-w-5xl mx-auto flex items-center gap-2 px-3 py-2">
+    <img src="https://i.imgur.com/i3UDCS7.jpeg" alt="" class="w-10 h-10 rounded-xl border-2 border-[#c27d0a]">
+    <span class="font-display text-2xl italic">LayoutLabs <span class="text-[var(--gold)] not-italic text-lg">Admin</span></span>
+    <a href="/" class="ml-auto text-sm font-bold mut underline">View site</a>
+    <button id="out" class="btn btn-sm hidden">Log out</button>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-3 py-5">
+  <!-- login -->
+  <section id="login" class="hidden max-w-sm mx-auto mt-10 panel p-5">
+    <h1 class="font-display text-3xl mb-1">Admin login</h1>
+    <p class="mut text-sm font-semibold mb-4">Enter the admin password.</p>
+    <form id="lf" class="space-y-3">
+      <input type="password" name="pw" placeholder="Password" autocomplete="current-password" required>
+      <button class="btn btn-green w-full !py-2.5 text-lg">Log in</button>
+    </form>
+  </section>
+
+  <!-- app -->
+  <section id="app" class="hidden">
+    <div class="tabs max-w-xl" id="tabs">
+      <button data-t="dash" class="on">Dashboard</button>
+      <button data-t="bases">Bases</button>
+      <button data-t="msgs">Messages<span id="dot" class="dot hidden"></span></button>
+      <button data-t="users">Users</button>
+    </div>
+    <div id="view" class="mt-5"></div>
+  </section>
+</main>
+
+<div id="modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 sm:p-4"></div>
+<div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[60] bg-white text-black font-extrabold px-4 py-2 rounded-full shadow-xl hidden max-w-[90vw] text-center"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const TAGS=['War','Farming','Hybrid','Legend League','Trophy','Anti 3 Star','Anti Air','Anti Ground','CWL','Troll','Dark Elixir'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pre=k=>k==='bh'?'BH':'TH';
+const range=k=>k==='bh'?[3,10]:[3,19];
+const ago=d=>{const s=(Date.now()-new Date(d))/1000;if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';return new Date(d).toLocaleDateString()};
+const get=()=>{try{return sessionStorage.getItem('ll_admin')}catch(e){return null}};
+let token=get(),tab='dash',bst={search:'',kind:'',level:'',page:0},bases={},us='';
+
+function toast(t){if(!t)return;const e=$('#toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hidden'),2400)}
+async function api(url,opt={}){
+  const r=await fetch(url,{method:opt.method||'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:opt.body?JSON.stringify(opt.body):undefined});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){if(r.status===401&&token&&url!=='/api/admin/login')logout();throw new Error(j.error||'Something went wrong')}
+  return j;
+}
+function logout(){try{sessionStorage.removeItem('ll_admin')}catch(e){}token=null;show()}
+function show(){
+  $('#login').classList.toggle('hidden',!!token);
+  $('#app').classList.toggle('hidden',!token);
+  $('#out').classList.toggle('hidden',!token);
+  if(token){go(tab);badge()}
+}
+$('#out').onclick=logout;
+$('#lf').onsubmit=async e=>{
+  e.preventDefault();
+  try{const j=await api('/api/admin/login',{method:'POST',body:{password:e.target.pw.value}});token=j.token;try{sessionStorage.setItem('ll_admin',token)}catch(x){}e.target.reset();show()}
+  catch(x){toast(x.message)}
+};
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
+function go(t){tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));({dash,bases:basesView,msgs,users})[t]()}
+async function badge(){try{const j=await api('/api/admin/stats');const n=j.totals.unread;$('#dot').textContent=n;$('#dot').classList.toggle('hidden',!n)}catch(e){}}
+
+/* ---------- dashboard ---------- */
+async function dash(){
+  $('#view').innerHTML='<p class="mut">Loading…</p>';
+  try{
+    const{totals:t,levels}=await api('/api/admin/stats');
+    const box=(n,l)=>`<div class="panel p-4"><div class="font-display text-4xl leading-none">${(n||0).toLocaleString()}</div><div class="mut text-sm font-bold mt-1">${l}</div></div>`;
+    const max=Math.max(1,...levels.map(l=>l.n));
+    const row=k=>{const L=levels.filter(l=>l.kind===k);const[a,b]=range(k);
+      return `<div class="panel p-4"><h3 class="font-display text-xl mb-3">${k==='th'?'Town Hall':'Builder Hall'} bases by level</h3><div class="space-y-1.5">${
+        Array.from({length:b-a+1},(_,i)=>a+i).map(l=>{const n=(L.find(x=>x.level===l)||{}).n||0;
+          return `<div class="flex items-center gap-2 text-sm font-bold"><span class="w-12 mut">${pre(k)}${l}</span><div class="flex-1 h-4 rounded bg-[#06141c] overflow-hidden"><div class="h-full" style="width:${n/max*100}%;background:${n?'linear-gradient(#ffe07a,#f2a921)':'transparent'}"></div></div><span class="w-8 text-right ${n?'':'mut'}">${n}</span></div>`}).join('')}</div></div>`};
+    $('#view').innerHTML=`<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">${box(t.bases,'Bases')}${box(t.users,'Users')}${box(t.views,'Total views')}${box(t.ratings,'Ratings')}${box(t.bases_week,'New bases this week')}${box(t.unread,'Unread messages')}</div>
+      <div class="grid md:grid-cols-2 gap-3 mt-3">${row('th')}${row('bh')}</div>`;
+  }catch(e){$('#view').innerHTML=`<p class="text-red-300 font-bold">${esc(e.message)}</p>`}
+}
+
+/* ---------- bases ---------- */
+function basesView(){
+  $('#view').innerHTML=`<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+    <input id="bs" class="col-span-2" placeholder="Search title, author, email" value="${esc(bst.search)}">
+    <select id="bk"><option value="">All types</option><option value="th">Town Hall</option><option value="bh">Builder Hall</option></select>
+    <select id="bl"></select></div>
+    <div id="bl2" class="grid gap-3 mt-4"></div>
+    <div class="text-center mt-4"><button id="bmore" class="btn btn-gold hidden">Load more</button></div>`;
+  $('#bk').value=bst.kind;
+  const fillL=()=>{const k=$('#bk').value;$('#bl').innerHTML='<option value="">All levels</option>'+(k?Array.from({length:range(k)[1]-2},(_,i)=>range(k)[1]-i).map(l=>`<option>${l}</option>`).join(''):'');$('#bl').disabled=!k;$('#bl').value=k?bst.level:''};
+  fillL();
+  let tm;$('#bs').oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{bst.search=e.target.value;bst.page=0;loadBases(true)},300)};
+  $('#bk').onchange=e=>{bst.kind=e.target.value;bst.level='';fillL();bst.page=0;loadBases(true)};
+  $('#bl').onchange=e=>{bst.level=e.target.value;bst.page=0;loadBases(true)};
+  $('#bmore').onclick=()=>{bst.page++;loadBases(false)};
+  bst.page=0;loadBases(true);
+}
+async function loadBases(reset){
+  try{
+    const j=await api('/api/admin/bases?'+new URLSearchParams(bst));
+    if(reset)$('#bl2').innerHTML='';
+    j.bases.forEach(b=>bases[b.id]=b);
+    $('#bl2').insertAdjacentHTML('beforeend',j.bases.map(baseRow).join('')||'');
+    if(reset&&!j.bases.length)$('#bl2').innerHTML='<p class="mut text-center py-8 font-bold">No bases found.</p>';
+    $('#bmore').classList.toggle('hidden',!j.more);
+  }catch(e){toast(e.message)}
+}
+const baseRow=b=>`<div class="panel p-3 flex gap-3" data-b="${b.id}">
+  <a href="/api/bases/${b.id}/image" target="_blank" rel="noopener" class="flex-none"><img src="/api/bases/${b.id}/image" loading="lazy" alt="" class="w-24 h-24 sm:w-28 sm:h-28 object-cover rounded-xl border-2 border-[var(--line)]"></a>
+  <div class="min-w-0 flex-1">
+    <div class="flex items-start gap-2"><b class="truncate flex-1">${esc(b.title)}</b><span class="chip !py-0 !cursor-default">${pre(b.kind)}${b.level}</span></div>
+    <p class="text-xs mut font-bold truncate">${esc(b.author)} · ${esc(b.email||'no email')}</p>
+    <p class="text-xs mut font-semibold mt-0.5">${b.views.toLocaleString()} views · <span class="stars" style="--p:${(b.ravg/5*100).toFixed(0)}%">★★★★★</span> ${b.rcount?b.ravg.toFixed(1):'–'} (${b.rcount}) · ${ago(b.created_at)}</p>
+    <p class="text-xs mt-1 truncate">${b.tags.map(esc).join(', ')||'<span class="mut">no tags</span>'}</p>
+    <div class="flex gap-2 mt-2"><button class="btn btn-sm" data-edit="${b.id}">Edit</button><a class="btn btn-sm btn-gold" href="${esc(b.link)}" target="_blank" rel="noopener">Test link</a><button class="btn btn-sm btn-red ml-auto" data-del="${b.id}">Delete</button></div>
+  </div></div>`;
+document.addEventListener('click',async e=>{
+  const d=e.target.closest('[data-del]'),ed=e.target.closest('[data-edit]');
+  if(d){const b=bases[d.dataset.del];if(!confirm(`Delete "${b.title}"? This also removes its ratings.`))return;
+    try{await api('/api/admin/bases/'+b.id,{method:'DELETE'});document.querySelector(`[data-b="${b.id}"]`)?.remove();toast('Base deleted')}catch(x){toast(x.message)}}
+  if(ed)editBase(bases[ed.dataset.edit]);
+});
+function editBase(b){
+  const [lo,hi]=range(b.kind),m=$('#modal');
+  m.innerHTML=`<div class="panel w-full sm:max-w-md max-h-[92dvh] overflow-y-auto !rounded-b-none sm:!rounded-b-2xl p-4"><div class="flex justify-between items-center mb-3"><h3 class="font-display text-2xl">Edit base</h3><button class="btn btn-sm" id="mx">×</button></div>
+  <form id="ef" class="space-y-3">
+    <label class="block text-sm font-bold">Title<input name="title" maxlength="60" value="${esc(b.title)}"></label>
+    <label class="block text-sm font-bold">Level<select name="level">${Array.from({length:hi-lo+1},(_,i)=>hi-i).map(l=>`<option ${l===b.level?'selected':''}>${l}</option>`).join('')}</select></label>
+    <div><div class="text-sm font-bold mb-2">Tags (up to 4)</div><div class="flex flex-wrap gap-2" id="etags">${TAGS.map(t=>`<span class="chip ${b.tags.includes(t)?'on':''}">${t}</span>`).join('')}</div></div>
+    <button class="btn btn-green w-full !py-2.5 text-lg">Save changes</button></form></div>`;
+  m.classList.remove('hidden');m.classList.add('flex');
+  const close=()=>{m.classList.add('hidden');m.classList.remove('flex');m.innerHTML=''};
+  $('#mx').onclick=close;m.onclick=e=>{if(e.target===m)close()};
+  $('#etags').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;if(!c.classList.contains('on')&&document.querySelectorAll('#etags .on').length>=4)return toast('Pick up to 4 tags');c.classList.toggle('on')};
+  $('#ef').onsubmit=async e=>{e.preventDefault();
+    const body={title:e.target.title.value,level:e.target.level.value,tags:[...document.querySelectorAll('#etags .on')].map(x=>x.textContent)};
+    try{await api('/api/admin/bases/'+b.id,{method:'PATCH',body});Object.assign(b,{title:body.title||b.title,level:+body.level,tags:body.tags});close();toast('Saved');loadBases(true).then(()=>{})}catch(x){toast(x.message)}};
+}
+
+/* ---------- messages ---------- */
+async function msgs(){
+  $('#view').innerHTML='<p class="mut">Loading…</p>';
+  try{
+    const{messages:m}=await api('/api/admin/messages');
+    $('#view').innerHTML=m.length?`<div class="grid gap-3">${m.map(x=>`<div class="panel p-3 ${x.is_read?'opacity-70':''}" data-m="${x.id}">
+      <div class="flex items-center gap-2 text-sm"><b class="truncate">${esc(x.name||'No name')}</b>${x.is_read?'':'<span class="chip on !py-0 !text-[11px]">New</span>'}<span class="mut ml-auto flex-none text-xs font-bold">${ago(x.created_at)}</span></div>
+      <p class="text-xs mut font-bold truncate">${x.email?`<a class="underline" href="mailto:${esc(x.email)}">${esc(x.email)}</a>`:'No email'}</p>
+      <p class="mt-2 whitespace-pre-wrap break-words font-semibold">${esc(x.message)}</p>
+      <div class="flex gap-2 mt-3"><button class="btn btn-sm" data-read="${x.id}" data-v="${x.is_read?0:1}">${x.is_read?'Mark unread':'Mark read'}</button><button class="btn btn-sm btn-red ml-auto" data-dm="${x.id}">Delete</button></div></div>`).join('')}</div>`:'<p class="mut text-center py-10 font-bold">No messages yet.</p>';
+  }catch(e){$('#view').innerHTML=`<p class="text-red-300 font-bold">${esc(e.message)}</p>`}
+}
+document.addEventListener('click',async e=>{
+  const r=e.target.closest('[data-read]'),d=e.target.closest('[data-dm]');
+  try{
+    if(r){await api(`/api/admin/messages/${r.dataset.read}/read`,{method:'POST',body:{read:r.dataset.v==='1'}});msgs();badge()}
+    if(d&&confirm('Delete this message?')){await api('/api/admin/messages/'+d.dataset.dm,{method:'DELETE'});msgs();badge()}
+  }catch(x){toast(x.message)}
+});
+
+/* ---------- users ---------- */
+async function users(){
+  $('#view').innerHTML=`<input id="us" placeholder="Search email or CoC name" value="${esc(us)}"><div id="ul" class="grid gap-3 mt-4"><p class="mut">Loading…</p></div>`;
+  let tm;$('#us').oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{us=e.target.value;loadUsers()},300)};
+  loadUsers();
+}
+async function loadUsers(){
+  try{
+    const{users:u}=await api('/api/admin/users?search='+encodeURIComponent(us));
+    $('#ul').innerHTML=u.length?u.map(x=>`<div class="panel p-3 ${x.banned?'border-red-500/60':''}">
+      <div class="flex items-center gap-2"><b class="truncate flex-1">${esc(x.coc_name||x.email)}</b>${x.banned?'<span class="chip !py-0 !text-[11px]" style="background:#d9382a;color:#fff;border-color:#06141c">Blocked</span>':''}</div>
+      <p class="text-xs mut font-bold truncate">${esc(x.email)}${x.coc_tag?' · '+esc(x.coc_tag):''}</p>
+      <p class="text-xs mut font-semibold">${x.bases} base${x.bases===1?'':'s'} · joined ${new Date(x.created_at).toLocaleDateString()}</p>
+      <div class="flex gap-2 mt-2 flex-wrap"><button class="btn btn-sm ${x.banned?'btn-green':'btn-red'}" data-ban="${x.id}" data-v="${x.banned?0:1}">${x.banned?'Unblock':'Block user'}</button>${x.bases?`<button class="btn btn-sm btn-gold" data-wipe="${x.id}" data-n="${x.bases}">Delete all bases</button>`:''}</div></div>`).join(''):'<p class="mut text-center py-8 font-bold">No users found.</p>';
+  }catch(e){toast(e.message)}
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-ban]'),w=e.target.closest('[data-wipe]');
+  try{
+    if(b){if(b.dataset.v==='1'&&!confirm('Block this user? They will not be able to upload or rate.'))return;
+      await api(`/api/admin/users/${b.dataset.ban}/ban`,{method:'POST',body:{banned:b.dataset.v==='1'}});loadUsers();toast(b.dataset.v==='1'?'User blocked':'User unblocked')}
+    if(w&&confirm(`Delete all ${w.dataset.n} bases from this user?`)){const j=await api(`/api/admin/users/${w.dataset.wipe}/bases`,{method:'DELETE'});loadUsers();toast(j.deleted+' bases deleted')}
+  }catch(x){toast(x.message)}
+});
+
+show();
+</script>
+</body>
+</html>
